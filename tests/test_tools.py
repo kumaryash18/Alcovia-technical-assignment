@@ -3,6 +3,7 @@ import os
 import subprocess
 import time
 import unittest
+from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -16,7 +17,7 @@ class ToolServiceTests(unittest.TestCase):
         environment["PORT"] = str(cls.port)
         cls.process = subprocess.Popen(
             ["py", "-3", "app.py"],
-            cwd=r"C:\Users\ankur\Desktop\Alcovia Technical assignment\tech_ass_python",
+            cwd=str(Path(__file__).resolve().parent.parent),
             env=environment,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
